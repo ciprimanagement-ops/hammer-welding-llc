@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammer Welding LLC — Mobile, Structural &amp; Pipe Welding in Texas</title>
+<meta name="description" content="Hammer Welding LLC: independently owned mobile, structural and pipe welding in Texas. Request an estimate, book a visit or rent tools.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121212; --panel:#1a1a1a; --text:#d8d3cc; --muted:#8f8a83; --divider:#333; --logo:#f5f1ec;
+  --accent:#c8203a; --shadow:0 4px 24px #00000080;
+  --display:"Oswald",system-ui,sans-serif; --sans:"Geist",system-ui,sans-serif;
+  --max:1440px; --gutter:1.5rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(calc(100% - var(--gutter)*2),var(--max));margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.25rem}
+.eyebrow::before{content:"";display:inline-block;width:18px;height:3px;background:var(--accent);vertical-align:middle;margin-right:.7rem}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;margin:0;color:var(--logo);text-transform:uppercase;letter-spacing:.02em}
+.h2 span{display:block}
+.center{text-align:center}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--accent);padding:.6rem .9rem;background:var(--panel);margin:1.5rem 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* text swap hover */
+.swap{display:inline-block;overflow:hidden;height:1.15em;line-height:1.15;vertical-align:bottom}
+.swap>span{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+a:hover .swap>span,button:hover .swap>span{transform:translateY(-50%)}
+
+/* NAV */
+.nav{position:absolute;inset:0 0 auto;z-index:60}
+.nav__inner{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 .9rem}
+.nav__group{display:flex;gap:2.5rem;font-size:.86rem;font-weight:500;text-transform:uppercase;flex:1}
+.nav__group:last-of-type{justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--display);font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;color:var(--logo)}
+.brand svg{width:34px;height:34px}
+.nav__divider{height:1px;background:var(--divider)}
+.nav__toggle{display:none;background:none;border:0;width:28px;height:20px;position:relative;cursor:pointer}
+.nav__toggle i{position:absolute;left:0;right:0;height:1px;background:var(--text);transition:.3s}
+.nav__toggle i:first-child{top:6px}.nav__toggle i:last-child{bottom:6px}
+.nav.open .nav__toggle i:first-child{top:10px;transform:rotate(45deg)}
+.nav.open .nav__toggle i:last-child{bottom:9px;transform:rotate(-45deg)}
+.nav__mobile{display:none}
+.nav a[aria-current="page"]{color:var(--logo);box-shadow:inset 0 -2px var(--accent)}
+
+/* HERO: orbit of project cards around the name */
+.hero{position:relative;min-height:100dvh;overflow:clip;animation:fade .8s both}
+.stage{min-height:100dvh;display:grid;place-items:center;perspective:1200px;perspective-origin:50% 48%}
+.sphere{position:relative;width:0;height:0;transform-style:preserve-3d}
+.hero__title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:50;pointer-events:none;text-align:center;
+  font-family:var(--display);font-weight:400;color:var(--logo);white-space:nowrap;opacity:0;transition:opacity .8s .5s;text-transform:uppercase}
+.hero__logo{max-width:none;width:clamp(210px,30vw,390px);height:auto;aspect-ratio:265/255;filter:drop-shadow(0 6px 24px #000a)}
+.hero.ready .hero__title{opacity:1}
+.card{position:absolute;left:0;top:0;width:158px;height:200px;margin:-100px 0 0 -79px;border-radius:2px;overflow:hidden;box-shadow:var(--shadow);
+  opacity:0;will-change:transform,opacity;pointer-events:none}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;padding:.8rem;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#cfcac3;
+  background:radial-gradient(circle at 70% 30%,#ff8a3d33,transparent 45%),repeating-linear-gradient(90deg,#2a2c2f 0 2px,#303236 2px 4px)}
+.ph::before{content:"";width:22px;height:3px;background:var(--accent)}
+.hero__foot{position:absolute;inset:auto 0 0;z-index:30}
+.hero__foot .wrap{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1.35rem;font-size:.84rem;font-weight:500;text-transform:uppercase}
+.hero__foot p{margin:0}
+.hero__foot p:last-child{margin-right:4.5rem} /* clear the chat button */
+@keyframes fade{from{opacity:0}}
+
+/* corner brackets */
+.corners{position:relative}
+.corners::before,.corners::after,.corners>.c::before,.corners>.c::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--logo);border-style:solid;transition:.35s}
+.corners::before{top:0;left:0;border-width:1px 0 0 1px}
+.corners::after{top:0;right:0;border-width:1px 1px 0 0}
+.corners>.c::before{bottom:0;left:0;border-width:0 0 1px 1px}
+.corners>.c::after{bottom:0;right:0;border-width:0 1px 1px 0}
+.corners:hover::before{top:-5px;left:-5px}.corners:hover::after{top:-5px;right:-5px}
+.corners:hover>.c::before{bottom:-5px;left:-5px}.corners:hover>.c::after{bottom:-5px;right:-5px}
+.btn{display:inline-block;padding:1.05rem 2.2rem;font:500 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--divider);background:none;color:var(--text);cursor:pointer}
+.btn--red{background:var(--accent);border-color:var(--accent);color:#fff}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+
+section{padding:clamp(5rem,10vw,8rem) 0}
+
+/* INTRO */
+.intro h2{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.2;max-width:1000px;margin:0 auto 3rem;color:var(--logo)}
+.intro h2 em{font-style:normal;color:var(--accent)}
+
+/* SERVICES */
+.svc{border-top:1px solid var(--divider)}
+.svc:last-child{border-bottom:1px solid var(--divider)}
+.svc__row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:2rem .25rem}
+.svc__left{display:flex;align-items:baseline;gap:1.5rem;flex-wrap:wrap}
+.svc__idx{font-size:.8rem;color:var(--muted)}
+.svc__label{font-family:var(--display);font-size:clamp(1.9rem,4vw,3.2rem);font-weight:400;text-transform:uppercase;color:var(--logo);transition:transform .45s,color .45s}
+.svc__desc{color:var(--muted);font-size:.95rem;max-width:46ch}
+.svc__go{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.svc:hover .svc__label{transform:translateX(1rem);color:#fff}
+.svc:hover .svc__go{color:var(--accent)}
+.services__head{margin-bottom:4rem}
+
+/* PROJECTS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.work{padding:10px;display:block}
+.work .ph{aspect-ratio:3/4;height:auto;font-size:.75rem;transition:transform .8s}
+.work__media{overflow:hidden}
+.work:hover .ph{transform:scale(1.05)}
+.work h3{font-family:var(--display);font-weight:400;font-size:1.5rem;text-transform:uppercase;letter-spacing:.04em;margin:1rem 0 .25rem;color:var(--logo)}
+.work p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* RENTALS & BOOKING */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.lead{font-size:1.05rem;color:var(--text);max-width:52ch}
+.tools{display:grid;gap:1px;background:var(--divider);border:1px solid var(--divider)}
+.tool{background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.25rem}
+.tool b{font-family:var(--display);font-weight:400;font-size:1.25rem;text-transform:uppercase;color:var(--logo)}
+.tool span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.book{border:1px solid var(--divider);background:var(--panel);min-height:360px;display:grid;place-items:center;text-align:center;padding:2rem}
+.book iframe{width:100%;height:600px;border:0}
+
+/* FORM */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1.5rem;margin-top:3rem}
+.field{display:flex;flex-direction:column;gap:.45rem}
+.field--full{grid-column:1/-1}
+label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+label i{font-style:normal;text-transform:none;letter-spacing:0;opacity:.8}
+input,select,textarea{font:inherit;color:var(--logo);background:var(--panel);border:1px solid var(--divider);border-radius:0;padding:.9rem 1rem}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{min-height:140px;resize:vertical}
+input[type=file]{padding:.7rem}
+.form__status{grid-column:1/-1;margin:0;min-height:1.5em;color:var(--logo)}
+
+/* CHAT */
+.chat-btn{position:fixed;right:1.25rem;bottom:1.25rem;z-index:90;width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center}
+.chat-btn svg{width:24px;height:24px}
+.chat{position:fixed;right:1.25rem;bottom:5.5rem;z-index:90;width:min(360px,calc(100vw - 2.5rem));max-height:min(520px,70vh);display:flex;flex-direction:column;
+  background:var(--panel);border:1px solid var(--divider);box-shadow:var(--shadow);transform:translateY(12px);opacity:0;visibility:hidden;transition:.3s}
+.chat.open{transform:none;opacity:1;visibility:visible}
+.chat__head{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;border-bottom:1px solid var(--divider);font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--logo)}
+.chat__head svg{width:26px;height:26px}
+.chat__head button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.chat__log{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:85%;padding:.6rem .8rem;font-size:.9rem;line-height:1.4}
+.msg--bot{background:#242424;align-self:flex-start}
+.msg--me{background:var(--accent);color:#fff;align-self:flex-end}
+.chat__chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .8rem}
+.chip{font:inherit;font-size:.78rem;padding:.4rem .7rem;border:1px solid var(--divider);background:none;color:var(--text);cursor:pointer;border-radius:999px}
+.chip:hover{border-color:var(--accent)}
+.chat__form{display:flex;border-top:1px solid var(--divider)}
+.chat__form input{flex:1;border:0;background:none}
+.chat__form button{border:0;background:none;color:var(--accent);padding:0 1rem;font-weight:500;cursor:pointer}
+
+/* FOOTER */
+.foot{border-top:1px solid var(--divider);padding:5rem 0 1.5rem}
+.foot__top{display:grid;grid-template-columns:1.3fr 1.5fr 1fr 1fr;gap:2rem;align-items:start}
+.foot .brand{font-size:1.4rem}.foot .brand svg{width:54px;height:54px}
+.foot__desc{color:var(--muted);max-width:34ch;margin:0}
+.foot__nav{display:flex;flex-direction:column;gap:.7rem;text-transform:uppercase;font-size:.86rem}
+.foot__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--divider);font-size:.82rem;color:var(--muted)}
+.foot__bottom p{margin:0}
+.foot__bottom a{margin-right:4.5rem} /* clear the chat button */
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){.grid3,.split{grid-template-columns:1fr}.foot__top{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  .nav__desktop{display:none}.nav__toggle{display:block}
+  .nav__mobile{display:flex;flex-direction:column;gap:1.1rem;max-height:0;overflow:hidden;transition:max-height .4s;font-family:var(--display);font-size:1.8rem;text-transform:uppercase}
+  .nav.open{background:var(--bg)}.nav.open .nav__mobile{max-height:420px;padding-bottom:1.5rem}
+  .hero,.stage{min-height:95dvh}
+  .card{width:86px;height:110px;margin:-55px 0 0 -43px}.card .ph{font-size:0}
+  .hero__foot .wrap{font-size:.72rem}
+  .svc__go{display:none}
+  .form{grid-template-columns:1fr}
+  .foot__top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+
+<!-- Logo, drawn from Paul's two-tower "H" mark. Lighter steel so it reads on the dark background; logo.svg keeps the original colours. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#7d8085"/><stop offset=".45" stop-color="#c3c5c8"/><stop offset="1" stop-color="#7d8085"/></linearGradient>
+    <path id="tower" d="M0 0H20V14H40V0H60V14H80V0H100V50L82 62V180L100 205V235H0V205L18 180V62L0 50Z"/>
+    <symbol id="logo" viewBox="30 30 265 255"><rect x="118" y="140" width="89" height="36" fill="#c8203a"/><use href="#tower" x="40" y="40" fill="url(#steel)"/><use href="#tower" x="185" y="40" fill="url(#steel)"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav__inner">
+        <nav class="nav__group nav__desktop" aria-label="Primary">
+          <a href="#services"><span class="swap"><span><span>Services</span><span aria-hidden="true">Services</span></span></span></a>
+          <a href="#projects"><span class="swap"><span><span>Projects</span><span aria-hidden="true">Projects</span></span></span></a>
+          <a href="#rentals"><span class="swap"><span><span>Tool Rental</span><span aria-hidden="true">Tool Rental</span></span></span></a>
+        </nav>
+        <a class="brand" href="#home" aria-label="Hammer Welding home">Hammer Welding LLC</a>
+        <nav class="nav__group nav__desktop" aria-label="Secondary">
+          <a href="#about"><span class="swap"><span><span>About</span><span aria-hidden="true">About</span></span></span></a>
+          <a href="#book"><span class="swap"><span><span>Book</span><span aria-hidden="true">Book</span></span></span></a>
+          <a href="#estimate"><span class="swap"><span><span>Free Estimate</span><span aria-hidden="true">Free Estimate</span></span></span></a>
+        </nav>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile"><i></i><i></i></button>
+      </div>
+      <nav class="nav__mobile" id="navMobile" aria-label="Mobile">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#rentals">Tool Rental</a>
+        <a href="#about">About</a><a href="#book">Book</a><a href="#estimate">Free Estimate</a>
+      </nav>
+      <div class="nav__divider"></div>
+    </div>
+</header>
+
+<main>
+<div class="tab" id="home">
+<section class="hero" style="padding:0" aria-label="Hammer Welding">
+
+  <div class="stage"><div class="sphere" id="sphere"><h1 class="hero__title"><svg class="hero__logo" role="img" aria-label="Hammer Welding LLC"><use href="#logo"/></svg></h1></div></div>
+
+  <div class="hero__foot"><div class="wrap"><p>⚲ Mobile welding across Texas</p><p>Mobile · Structural · Pipe ✲</p></div></div>
+</section>
+
+<section class="intro center" id="about" aria-label="About">
+  <div class="wrap reveal">
+    <p class="eyebrow">Independently owned</p>
+    <h2>When you call Hammer Welding, you talk to <em>Paul</em>, the welder doing the work. Every job gets solid, careful welds and straight answers from the first quote to the last pass, in the shop or on your site.</h2>
+    <div class="actions">
+      <a class="btn btn--red corners" href="#estimate"><span class="c"></span><span class="swap"><span><span>Get a free estimate</span><span aria-hidden="true">Get a free estimate</span></span></span></a>
+      <a class="btn corners" href="https://instagram.com/hammerweldingllc" target="_blank" rel="noreferrer"><span class="c"></span><span class="swap"><span><span>@hammerweldingllc</span><span aria-hidden="true">@hammerweldingllc</span></span></span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="tab" id="services" aria-label="Services">
+  <div class="wrap reveal">
+    <div class="services__head center"><p class="eyebrow">What we do</p><h2 class="h2"><span>Welding</span><span>Services</span></h2></div>
+    <div id="svcList"></div>
+  </div>
+</section>
+
+<section class="tab center" id="projects" aria-label="Projects">
+  <div class="wrap reveal">
+    <p class="eyebrow">Recent work</p>
+    <h2 class="h2"><span>In the</span><span>Field</span></h2>
+    <div class="grid3" id="projectGrid" style="text-align:left"></div>
+  </div>
+</section>
+
+<section class="tab" id="rentals" aria-label="Tool rental">
+  <div class="wrap split reveal">
+    <div>
+      <p class="eyebrow">Tool rental</p>
+      <h2 class="h2"><span>Rent the</span><span>Right Tools</span></h2>
+      <p class="lead">Paul rents out his own equipment, kept in working order and ready for your project. Pick a tool, tell us your dates, and we'll confirm availability.</p>
+      <!-- TODO(intake form): real tool list, daily/weekly rates, deposit and pickup terms -->
+      <p class="note">Tool list, rates and rental terms are coming soon.</p>
+    </div>
+    <div class="tools" id="toolList"></div>
+  </div>
+</section>
+
+<section class="tab" id="book" aria-label="Book a visit">
+  <div class="wrap split reveal">
+    <div>
+      <p class="eyebrow">Scheduling</p>
+      <h2 class="h2"><span>Book a</span><span>Visit</span></h2>
+      <p class="lead">Set up a site visit or a phone call with Paul to talk through your project. All times are Central.</p>
+    </div>
+    <!-- To connect: in Google Calendar create an Appointment schedule, choose Share > Website embed, and paste the
+         iframe here in place of .book's contents (needs Paul's Workspace access). -->
+    <div class="book" id="bookingEmbed">
+      <div>
+        <p style="font-family:var(--display);font-size:1.6rem;text-transform:uppercase;color:var(--logo);margin:0 0 .5rem">Online booking coming soon</p>
+        <p style="color:var(--muted);margin:0 0 1.5rem">Until then, request a time and Paul will confirm it with you.</p>
+        <a class="btn corners" href="#estimate" data-type="Other / Not sure" data-note="I'd like to book a site visit or call."><span class="c"></span>Request a time</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="estimate" aria-label="Request an estimate">
+  <div class="wrap reveal">
+    <div class="center"><p class="eyebrow">Free estimate</p><h2 class="h2"><span>Tell Us About</span><span>Your Project</span></h2></div>
+    <form class="form" id="estimateForm" novalidate>
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="Full name" autocomplete="name" required></div>
+      <div class="field"><label for="f-company">Company name <i>(optional)</i></label><input id="f-company" name="Company" autocomplete="organization"></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-location">Project location</label><input id="f-location" name="Project location" placeholder="City or address" required></div>
+      <div class="field"><label for="f-type">Type of welding</label>
+        <select id="f-type" name="Type of welding" required>
+          <option value="">Select one</option><option>Mobile Welding</option><option>Structural Welding</option><option>Pipe Welding</option><option>Tool Rental</option><option>Other / Not sure</option>
+        </select></div>
+      <div class="field field--full"><label for="f-timeline">Desired timeline <i>(optional)</i></label><input id="f-timeline" name="Timeline" placeholder="e.g. within 2 weeks"></div>
+      <div class="field field--full"><label for="f-desc">Brief project description</label><textarea id="f-desc" name="Description" required></textarea></div>
+      <div class="field field--full"><label for="f-file">Photos or documents <i>(optional)</i></label><input id="f-file" name="Attachments" type="file" multiple accept="image/*,.pdf"></div>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      <div><button class="btn btn--red corners" type="submit"><span class="c"></span><span class="swap"><span><span>Send request</span><span aria-hidden="true">Send request</span></span></span></button></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" aria-label="Footer">
+  <div class="wrap">
+    <div class="foot__top">
+      <a class="brand" href="#home" aria-label="Hammer Welding home"><svg aria-hidden="true"><use href="#logo"/></svg>Hammer<br>Welding LLC</a>
+      <p class="foot__desc">Independently owned mobile, structural and pipe welding in Texas. You work directly with Paul from estimate to final weld.</p>
+      <nav class="foot__nav" aria-label="Footer pages">
+        <a href="#services">Services</a><a href="#projects">Projects</a><a href="#rentals">Tool Rental</a><a href="#book">Book</a><a href="#estimate">Free Estimate</a>
+      </nav>
+      <div class="foot__nav">
+        <a href="mailto:contact@hammerweldingllc.com">contact@hammerweldingllc.com</a>
+        <a href="https://instagram.com/hammerweldingllc" target="_blank" rel="noreferrer">Instagram @hammerweldingllc</a>
+        <span style="color:var(--muted)">Texas · Central Time</span>
+        <!-- TODO(intake form): phone, hours, service area, mailing address, licenses & insurance -->
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span id="year"></span> Hammer Welding LLC. All rights reserved.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Chat assistant: scripted answers for now -->
+<button class="chat-btn" id="chatBtn" aria-label="Open chat" aria-expanded="false" aria-controls="chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>
+</button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with Hammer Welding">
+  <div class="chat__head"><svg aria-hidden="true"><use href="#logo"/></svg>Hammer Welding<button id="chatClose" aria-label="Close chat">×</button></div>
+  <div class="chat__log" id="chatLog" aria-live="polite"></div>
+  <div class="chat__chips" id="chatChips"></div>
+  <form class="chat__form" id="chatForm"><input id="chatInput" aria-label="Type a question" placeholder="Ask a question…" autocomplete="off"><button>Send</button></form>
+</div>
+
+<script>
+const EMAIL = 'contact@hammerweldingllc.com';
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---- Content (edit here) ----
+const services = [
+  ['Mobile Welding', 'We bring the rig to you. On-site repairs and fabrication, scheduled around your project location.'],
+  ['Structural Welding', 'Beams, columns and connections on elevated and ground-level jobs, built to hold.'],
+  ['Pipe Welding', 'Field pipe welding with careful joint prep for clean, sound welds.'],
+];
+// TODO(Paul): send original photos; each `photo` becomes an <img> once provided.
+const projects = [
+  ['Pipe Welding', 'Field pipe welding and joint prep.'],
+  ['Structural Field Welding', 'Welding from an elevated work platform.'],
+  ['Elevated Structural Assembly', 'Beam welding and overhead connections.'],
+];
+// TODO(intake form): replace with Paul's real rental tools and rates.
+const tools = [['Tool list coming soon', 'Ask about availability']];
+
+// ---- Orbital hero (same motion as the Focus layout) ----
+const heroLabels = ['Pipe welding', 'Structural', 'Mobile rig', 'Beam work', 'Joint prep', 'Field repair', 'Overhead', 'Fabrication', 'Pipe welding', 'Structural', 'Mobile rig', 'Beam work'];
+const sphere = document.getElementById('sphere');
+const cards = heroLabels.map(t => {
+  const el = document.createElement('div');
+  el.className = 'card'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="ph">${t}</div>`;
+  sphere.appendChild(el); return el;
+});
+const N = cards.length, GOLD = 2.39996;
+let rot = 0, tx = 0, ty = 0, mx = 0, my = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+(function frame() {
+  const small = innerWidth <= 720, r = small ? 175 : 300, step = small ? 17 : 27;
+  if (!reduce) rot += .0025;
+  tx += (my * 14 - tx) * .05; ty += (mx * 20 - ty) * .05;
+  sphere.style.transform = `rotateX(${-tx}deg) rotateY(${ty}deg)`;
+  cards.forEach((el, i) => {
+    const a = i * GOLD + rot, z = Math.cos(a) * r, depth = (z / r + 1) / 2;
+    el.style.transform = `translate3d(${Math.sin(a) * r}px,${(N / 2 - i - .5) * step}px,${z}px)`;
+    el.style.opacity = (.35 + depth * .65).toFixed(3);
+    el.style.zIndex = Math.round(depth * 100);
+  });
+  requestAnimationFrame(frame);
+})();
+requestAnimationFrame(() => document.querySelector('.hero').classList.add('ready'));
+
+// ---- Render lists ----
+document.getElementById('svcList').innerHTML = services.map(([l, d], i) => `
+  <a class="svc" href="#estimate" data-type="${l}"><div class="svc__row"><div class="svc__left"><span class="svc__idx">0${i + 1}</span>
+  <span class="svc__label">${l}</span><span class="svc__desc">${d}</span></div><span class="svc__go">Get estimate →</span></div></a>`).join('');
+document.getElementById('projectGrid').innerHTML = projects.map(([t, d]) => `
+  <div class="work corners"><span class="c"></span><div class="work__media"><div class="ph">Photo from Paul: ${t}</div></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('toolList').innerHTML = tools.map(([n, s]) => `
+  <div class="tool"><div><b>${n}</b><br><span>${s}</span></div><a class="btn corners" href="#estimate" data-type="Tool Rental"><span class="c"></span>Ask</a></div>`).join('');
+
+// Links to #estimate can preselect the welding type (and a note)
+const form = document.getElementById('estimateForm');
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#estimate"][data-type]');
+  if (!a) return;
+  form.elements['Type of welding'].value = a.dataset.type;
+  if (a.dataset.note && !form.elements.Description.value) form.elements.Description.value = a.dataset.note;
+});
+
+// ---- Estimate form ----
+// shortcut: no backend yet, so this opens the visitor's email app with the details filled in and files can't be attached.
+// Upgrade: point this at a form service (Formspree, Google Apps Script → Gmail/Drive) to deliver uploads too.
+const status = document.getElementById('formStatus');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = [...form.elements].find(el => el.willValidate && !el.checkValidity());
+  if (bad) { status.textContent = `Please check: ${bad.labels[0].firstChild.textContent.trim()}.`; bad.focus(); return; }
+  const files = form.elements.Attachments.files;
+  const lines = [...new FormData(form)].filter(([k, v]) => k !== 'Attachments' && v).map(([k, v]) => `${k}: ${v}`);
+  if (files.length) lines.push(`Attachments: ${[...files].map(f => f.name).join(', ')} (I'll attach these to this email)`);
+  const subject = `Estimate request: ${form.elements['Type of welding'].value} (${form.elements['Full name'].value})`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  status.textContent = files.length
+    ? 'Your email app should open with your request. Please attach your files there before sending.'
+    : 'Your email app should open with your request ready to send.';
+});
+
+// ---- Chat assistant ----
+// TODO(intake form): replace these answers with Paul's own (hours, area, rates, certifications).
+const faq = [
+  { q: 'What services do you offer?', k: /service|offer|do you|weld/i, a: 'Mobile, structural and pipe welding. Not sure which fits your job? Pick "Other / Not sure" on the estimate form and Paul will help.' },
+  { q: 'Do you come to my site?', k: /mobile|site|come|travel|area|where|location/i, a: 'Yes. Mobile welding is available depending on your project location and scheduling. Send your location with an estimate request and Paul will confirm.' },
+  { q: 'How do I get a quote?', k: /quote|estimate|price|cost|how much/i, a: 'Fill out the free estimate form. Include a few photos if you can, which helps Paul quote accurately.', go: '#estimate' },
+  { q: 'Can I rent tools?', k: /rent|tool|equipment/i, a: 'Yes, Paul rents out his own tools. The full list and rates are coming soon; ask about a specific tool through the estimate form.', go: '#rentals' },
+  { q: 'Book a visit', k: /book|schedule|appointment|visit|call|available/i, a: 'You can request a site visit or call in the booking section. All times are Central.', go: '#book' },
+];
+const log = document.getElementById('chatLog'), chat = document.getElementById('chat'), chatBtn = document.getElementById('chatBtn');
+function say(text, who = 'bot') { const m = document.createElement('div'); m.className = `msg msg--${who}`; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; }
+function answer(q) {
+  say(q, 'me');
+  const hit = faq.find(f => f.k.test(q));
+  setTimeout(() => {
+    say(hit ? hit.a : `Good question. Paul will answer that personally: email ${EMAIL} or use the estimate form.`);
+    if (hit?.go) location.hash = hit.go;
+  }, 350);
+}
+document.getElementById('chatChips').innerHTML = faq.map((f, i) => `<button class="chip" data-i="${i}">${f.q}</button>`).join('');
+document.getElementById('chatChips').onclick = e => { const b = e.target.closest('.chip'); if (b) answer(faq[b.dataset.i].q); };
+document.getElementById('chatForm').onsubmit = e => { e.preventDefault(); const i = document.getElementById('chatInput'); if (i.value.trim()) { answer(i.value.trim()); i.value = ''; } };
+function setChat(open) {
+  chat.classList.toggle('open', open); chatBtn.setAttribute('aria-expanded', open);
+  if (open) { if (!log.children.length) say("Hi! I'm the Hammer Welding assistant. Ask about our services, quotes, tool rental or booking."); document.getElementById('chatInput').focus(); }
+}
+chatBtn.onclick = () => setChat(!chat.classList.contains('open'));
+document.getElementById('chatClose').onclick = () => { setChat(false); chatBtn.focus(); };
+addEventListener('keydown', e => e.key === 'Escape' && chat.classList.contains('open') && (setChat(false), chatBtn.focus()));
+
+// ---- Mobile nav ----
+const nav = document.getElementById('nav'), toggle = document.getElementById('navToggle');
+toggle.onclick = () => { const o = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', o); toggle.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+document.querySelectorAll('.nav__mobile a').forEach(a => a.onclick = () => nav.classList.contains('open') && toggle.click());
+
+// ---- Tabs: each part of the site is its own tab, picked by the URL hash (#services, #book…) ----
+const tabs = [...document.querySelectorAll('.tab')];
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id === 'top') return scrollTo(0, 0); // "Back to top" stays on the current tab
+  const el = id ? document.getElementById(id) : null;
+  const tab = el?.closest('.tab') || tabs[0];
+  tabs.forEach(t => t.hidden = t !== tab);
+  document.querySelectorAll('.nav a, .foot__nav a').forEach(a => {
+    const target = document.getElementById(a.hash.slice(1));
+    a.toggleAttribute('aria-current', !a.classList.contains('brand') && target?.closest('.tab') === tab && (target === tab || target === el));
+    if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
+  });
+  document.title = `${tab.id === 'home' ? 'Mobile, Structural & Pipe Welding in Texas' : tab.getAttribute('aria-label')} | Hammer Welding LLC`;
+  if (el && el !== tab) el.scrollIntoView(); else scrollTo(0, 0);
+  // fade the opened tab in (restart the transition each time it's shown)
+  const rs = tab.querySelectorAll('.reveal');
+  rs.forEach(r => r.classList.remove('in'));
+  requestAnimationFrame(() => requestAnimationFrame(() => rs.forEach(r => r.classList.add('in'))));
+}
+addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>

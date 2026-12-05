@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 315" role="img" aria-label="Hammer Welding LLC logo">
+  <defs>
+    <linearGradient id="steel" x1="0" x2="1">
+      <stop offset="0" stop-color="#3b3d40"/><stop offset=".45" stop-color="#6a6d71"/><stop offset="1" stop-color="#3b3d40"/>
+    </linearGradient>
+    <path id="tower" d="M0 0H20V14H40V0H60V14H80V0H100V50L82 62V180L100 205V235H0V205L18 180V62L0 50Z"/>
+  </defs>
+  <rect x="118" y="140" width="89" height="36" fill="#c8203a"/>
+  <use href="#tower" x="40" y="40" fill="url(#steel)"/>
+  <use href="#tower" x="185" y="40" fill="url(#steel)"/>
+</svg>
