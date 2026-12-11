@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hammer Welding LLC — Mobile, Structural &amp; Pipe Welding in Texas</title>
-<meta name="description" content="Hammer Welding LLC: independently owned mobile, structural and pipe welding in Texas. Request an estimate, book a visit or rent tools.">
+<meta name="description" content="Hammer Welding LLC: independently owned mobile, structural and pipe welding in Texas. Book a call for a free estimate, rent tools or join as a subcontractor.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,9 @@ section{padding:clamp(5rem,10vw,8rem) 0}
 .work{padding:10px;display:block}
 .work .ph{aspect-ratio:3/4;height:auto;font-size:.75rem;transition:transform .8s}
 .work__media{overflow:hidden}
+.work__media img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s}
+.work:hover .work__media img{transform:scale(1.05)}
+.about-work{margin-top:6rem;text-align:left}
 .work:hover .ph{transform:scale(1.05)}
 .work h3{font-family:var(--display);font-weight:400;font-size:1.5rem;text-transform:uppercase;letter-spacing:.04em;margin:1rem 0 .25rem;color:var(--logo)}
 .work p{margin:0;color:var(--muted);font-size:.92rem}
@@ -118,8 +121,6 @@ section{padding:clamp(5rem,10vw,8rem) 0}
 .tool{background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.25rem}
 .tool b{font-family:var(--display);font-weight:400;font-size:1.25rem;text-transform:uppercase;color:var(--logo)}
 .tool span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-.book{border:1px solid var(--divider);background:var(--panel);min-height:360px;display:grid;place-items:center;text-align:center;padding:2rem}
-.book iframe{width:100%;height:600px;border:0}
 
 /* FORM */
 .form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1.5rem;margin-top:3rem}
@@ -197,20 +198,19 @@ input[type=file]{padding:.7rem}
       <div class="nav__inner">
         <nav class="nav__group nav__desktop" aria-label="Primary">
           <a href="#services"><span class="swap"><span><span>Services</span><span aria-hidden="true">Services</span></span></span></a>
-          <a href="#projects"><span class="swap"><span><span>Projects</span><span aria-hidden="true">Projects</span></span></span></a>
           <a href="#rentals"><span class="swap"><span><span>Tool Rental</span><span aria-hidden="true">Tool Rental</span></span></span></a>
+          <a href="#about"><span class="swap"><span><span>About</span><span aria-hidden="true">About</span></span></span></a>
         </nav>
         <a class="brand" href="#home" aria-label="Hammer Welding home">Hammer Welding LLC</a>
         <nav class="nav__group nav__desktop" aria-label="Secondary">
-          <a href="#about"><span class="swap"><span><span>About</span><span aria-hidden="true">About</span></span></span></a>
-          <a href="#book"><span class="swap"><span><span>Book</span><span aria-hidden="true">Book</span></span></span></a>
-          <a href="#estimate"><span class="swap"><span><span>Free Estimate</span><span aria-hidden="true">Free Estimate</span></span></span></a>
+          <a href="#careers"><span class="swap"><span><span>Careers</span><span aria-hidden="true">Careers</span></span></span></a>
+          <a href="#book"><span class="swap"><span><span>Book a Call</span><span aria-hidden="true">Book a Call</span></span></span></a>
         </nav>
         <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile"><i></i><i></i></button>
       </div>
       <nav class="nav__mobile" id="navMobile" aria-label="Mobile">
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#rentals">Tool Rental</a>
-        <a href="#about">About</a><a href="#book">Book</a><a href="#estimate">Free Estimate</a>
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#rentals">Tool Rental</a>
+        <a href="#about">About</a><a href="#careers">Careers</a><a href="#book">Book a Call</a>
       </nav>
       <div class="nav__divider"></div>
     </div>
@@ -230,8 +230,12 @@ input[type=file]{padding:.7rem}
     <p class="eyebrow">Independently owned</p>
     <h2>When you call Hammer Welding, you talk to <em>Paul</em>, the welder doing the work. Every job gets solid, careful welds and straight answers from the first quote to the last pass, in the shop or on your site.</h2>
     <div class="actions">
-      <a class="btn btn--red corners" href="#estimate"><span class="c"></span><span class="swap"><span><span>Get a free estimate</span><span aria-hidden="true">Get a free estimate</span></span></span></a>
+      <a class="btn btn--red corners" href="#book" data-reason="Free estimate"><span class="c"></span><span class="swap"><span><span>Book a free estimate</span><span aria-hidden="true">Book a free estimate</span></span></span></a>
       <a class="btn corners" href="https://instagram.com/hammerweldingllc" target="_blank" rel="noreferrer"><span class="c"></span><span class="swap"><span><span>@hammerweldingllc</span><span aria-hidden="true">@hammerweldingllc</span></span></span></a>
+    </div>
+    <div class="about-work">
+      <p class="eyebrow">Recent work</p>
+      <div class="grid3" id="projectGrid" style="margin-top:2rem"></div>
     </div>
   </div>
 </section>
@@ -241,14 +245,6 @@ input[type=file]{padding:.7rem}
   <div class="wrap reveal">
     <div class="services__head center"><p class="eyebrow">What we do</p><h2 class="h2"><span>Welding</span><span>Services</span></h2></div>
     <div id="svcList"></div>
-  </div>
-</section>
-
-<section class="tab center" id="projects" aria-label="Projects">
-  <div class="wrap reveal">
-    <p class="eyebrow">Recent work</p>
-    <h2 class="h2"><span>In the</span><span>Field</span></h2>
-    <div class="grid3" id="projectGrid" style="text-align:left"></div>
   </div>
 </section>
 
@@ -265,43 +261,59 @@ input[type=file]{padding:.7rem}
   </div>
 </section>
 
-<section class="tab" id="book" aria-label="Book a visit">
-  <div class="wrap split reveal">
-    <div>
+<section class="tab" id="book" aria-label="Book a call">
+  <div class="wrap reveal">
+    <div class="center">
       <p class="eyebrow">Scheduling</p>
-      <h2 class="h2"><span>Book a</span><span>Visit</span></h2>
-      <p class="lead">Set up a site visit or a phone call with Paul to talk through your project. All times are Central.</p>
+      <h2 class="h2"><span>Book a</span><span>Call</span></h2>
+      <p class="lead" style="margin:1.5rem auto 0">Pick a reason and a time that suits you, and Paul will call to confirm. For a free estimate, add a few project details. All times are Central.</p>
     </div>
-    <!-- To connect: in Google Calendar create an Appointment schedule, choose Share > Website embed, and paste the
-         iframe here in place of .book's contents (needs Paul's Workspace access). -->
-    <div class="book" id="bookingEmbed">
-      <div>
-        <p style="font-family:var(--display);font-size:1.6rem;text-transform:uppercase;color:var(--logo);margin:0 0 .5rem">Online booking coming soon</p>
-        <p style="color:var(--muted);margin:0 0 1.5rem">Until then, request a time and Paul will confirm it with you.</p>
-        <a class="btn corners" href="#estimate" data-type="Other / Not sure" data-note="I'd like to book a site visit or call."><span class="c"></span>Request a time</a>
-      </div>
-    </div>
+    <!-- Later: to book straight into Paul's Google Calendar, create an Appointment schedule in Google Calendar,
+         choose Share > Website embed, and put that iframe here (needs his Workspace access). -->
+    <form class="form" id="bookForm" novalidate>
+      <div class="field"><label for="b-name">Full name</label><input id="b-name" name="Full name" autocomplete="name" required></div>
+      <div class="field"><label for="b-company">Company name <i>(optional)</i></label><input id="b-company" name="Company" autocomplete="organization"></div>
+      <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="b-email">Email</label><input id="b-email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="b-reason">Reason for the call</label>
+        <select id="b-reason" name="Reason for call" required>
+          <option>Free estimate</option><option>Tool rental</option><option>General question</option><option>Other</option>
+        </select></div>
+      <div class="field"><label for="b-type">Type of welding <i>(for estimates)</i></label>
+        <select id="b-type" name="Type of welding">
+          <option value="">Select one</option><option>Mobile Welding</option><option>Structural Welding</option><option>Pipe Welding</option><option>Other / Not sure</option>
+        </select></div>
+      <div class="field"><label for="b-date">Preferred day</label><input id="b-date" name="Preferred day" type="date" required></div>
+      <div class="field"><label for="b-time">Preferred time</label>
+        <select id="b-time" name="Preferred time" required>
+          <option value="">Select one</option><option>Morning (8–11 am)</option><option>Midday (11 am–2 pm)</option><option>Afternoon (2–5 pm)</option>
+        </select></div>
+      <div class="field field--full"><label for="b-location">Project location <i>(for estimates)</i></label><input id="b-location" name="Project location" placeholder="City or address"></div>
+      <div class="field field--full"><label for="b-notes">Project details or questions <i>(optional)</i></label><textarea id="b-notes" name="Details"></textarea></div>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      <div><button class="btn btn--red corners" type="submit"><span class="c"></span><span class="swap"><span><span>Request call</span><span aria-hidden="true">Request call</span></span></span></button></div>
+    </form>
   </div>
 </section>
 
-<section class="tab" id="estimate" aria-label="Request an estimate">
+<section class="tab" id="careers" aria-label="Careers">
   <div class="wrap reveal">
-    <div class="center"><p class="eyebrow">Free estimate</p><h2 class="h2"><span>Tell Us About</span><span>Your Project</span></h2></div>
-    <form class="form" id="estimateForm" novalidate>
-      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="Full name" autocomplete="name" required></div>
-      <div class="field"><label for="f-company">Company name <i>(optional)</i></label><input id="f-company" name="Company" autocomplete="organization"></div>
-      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" required></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="f-location">Project location</label><input id="f-location" name="Project location" placeholder="City or address" required></div>
-      <div class="field"><label for="f-type">Type of welding</label>
-        <select id="f-type" name="Type of welding" required>
-          <option value="">Select one</option><option>Mobile Welding</option><option>Structural Welding</option><option>Pipe Welding</option><option>Tool Rental</option><option>Other / Not sure</option>
+    <div class="center">
+      <p class="eyebrow">Careers · Subcontractors</p>
+      <h2 class="h2"><span>Work With</span><span>Hammer Welding</span></h2>
+      <p class="lead" style="margin:1.5rem auto 0">Experienced welder or subcontractor? Send your details and Paul will reach out when work comes up that fits your skills.</p>
+    </div>
+    <form class="form" id="careersForm" novalidate>
+      <div class="field"><label for="c-name">Full name</label><input id="c-name" name="Full name" autocomplete="name" required></div>
+      <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-lang">Language preference</label>
+        <select id="c-lang" name="Language preference" required>
+          <option value="">Select one</option><option>English</option><option>Spanish / Español</option><option>English &amp; Spanish</option><option>Other</option>
         </select></div>
-      <div class="field field--full"><label for="f-timeline">Desired timeline <i>(optional)</i></label><input id="f-timeline" name="Timeline" placeholder="e.g. within 2 weeks"></div>
-      <div class="field field--full"><label for="f-desc">Brief project description</label><textarea id="f-desc" name="Description" required></textarea></div>
-      <div class="field field--full"><label for="f-file">Photos or documents <i>(optional)</i></label><input id="f-file" name="Attachments" type="file" multiple accept="image/*,.pdf"></div>
-      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-      <div><button class="btn btn--red corners" type="submit"><span class="c"></span><span class="swap"><span><span>Send request</span><span aria-hidden="true">Send request</span></span></span></button></div>
+      <div class="field field--full"><label for="c-exp">Your experience</label><textarea id="c-exp" name="Experience" placeholder="Years welding, processes (stick, MIG, TIG, flux core), structural or pipe work, certifications, own rig or tools…" required></textarea></div>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      <div><button class="btn btn--red corners" type="submit"><span class="c"></span><span class="swap"><span><span>Send my info</span><span aria-hidden="true">Send my info</span></span></span></button></div>
     </form>
   </div>
 </section>
@@ -314,7 +326,7 @@ input[type=file]{padding:.7rem}
       <a class="brand" href="#home" aria-label="Hammer Welding home"><svg aria-hidden="true"><use href="#logo"/></svg>Hammer<br>Welding LLC</a>
       <p class="foot__desc">Independently owned mobile, structural and pipe welding in Texas. You work directly with Paul from estimate to final weld.</p>
       <nav class="foot__nav" aria-label="Footer pages">
-        <a href="#services">Services</a><a href="#projects">Projects</a><a href="#rentals">Tool Rental</a><a href="#book">Book</a><a href="#estimate">Free Estimate</a>
+        <a href="#services">Services</a><a href="#rentals">Tool Rental</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#book">Book a Call</a>
       </nav>
       <div class="foot__nav">
         <a href="mailto:contact@hammerweldingllc.com">contact@hammerweldingllc.com</a>
@@ -351,11 +363,11 @@ const services = [
   ['Structural Welding', 'Beams, columns and connections on elevated and ground-level jobs, built to hold.'],
   ['Pipe Welding', 'Field pipe welding with careful joint prep for clean, sound welds.'],
 ];
-// TODO(Paul): send original photos; each `photo` becomes an <img> once provided.
+// Recent work shown on the About section. Put Paul's photos in a photos/ folder and set `photo`, e.g. 'photos/pipe.jpg'.
 const projects = [
-  ['Pipe Welding', 'Field pipe welding and joint prep.'],
-  ['Structural Field Welding', 'Welding from an elevated work platform.'],
-  ['Elevated Structural Assembly', 'Beam welding and overhead connections.'],
+  { title: 'Pipe Welding', text: 'Field pipe welding and joint prep.', photo: '' },
+  { title: 'Structural Field Welding', text: 'Welding from an elevated work platform.', photo: '' },
+  { title: 'Elevated Structural Assembly', text: 'Beam welding and overhead connections.', photo: '' },
 ];
 // TODO(intake form): replace with Paul's real rental tools and rates.
 const tools = [['Tool list coming soon', 'Ask about availability']];
@@ -390,48 +402,51 @@ requestAnimationFrame(() => document.querySelector('.hero').classList.add('ready
 
 // ---- Render lists ----
 document.getElementById('svcList').innerHTML = services.map(([l, d], i) => `
-  <a class="svc" href="#estimate" data-type="${l}"><div class="svc__row"><div class="svc__left"><span class="svc__idx">0${i + 1}</span>
+  <a class="svc" href="#book" data-reason="Free estimate" data-type="${l}"><div class="svc__row"><div class="svc__left"><span class="svc__idx">0${i + 1}</span>
   <span class="svc__label">${l}</span><span class="svc__desc">${d}</span></div><span class="svc__go">Get estimate →</span></div></a>`).join('');
-document.getElementById('projectGrid').innerHTML = projects.map(([t, d]) => `
-  <div class="work corners"><span class="c"></span><div class="work__media"><div class="ph">Photo from Paul: ${t}</div></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('projectGrid').innerHTML = projects.map(p => `
+  <div class="work corners"><span class="c"></span><div class="work__media">${p.photo
+    ? `<img src="${p.photo}" alt="${p.title}: ${p.text}" loading="lazy">`
+    : `<div class="ph">Photo coming soon</div>`}</div><h3>${p.title}</h3><p>${p.text}</p></div>`).join('');
 document.getElementById('toolList').innerHTML = tools.map(([n, s]) => `
-  <div class="tool"><div><b>${n}</b><br><span>${s}</span></div><a class="btn corners" href="#estimate" data-type="Tool Rental"><span class="c"></span>Ask</a></div>`).join('');
+  <div class="tool"><div><b>${n}</b><br><span>${s}</span></div><a class="btn corners" href="#book" data-reason="Tool rental"><span class="c"></span>Ask</a></div>`).join('');
 
-// Links to #estimate can preselect the welding type (and a note)
-const form = document.getElementById('estimateForm');
+// Links to #book can preselect the reason for the call and the welding type
+const bookForm = document.getElementById('bookForm');
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href="#estimate"][data-type]');
+  const a = e.target.closest('a[href="#book"][data-reason]');
   if (!a) return;
-  form.elements['Type of welding'].value = a.dataset.type;
-  if (a.dataset.note && !form.elements.Description.value) form.elements.Description.value = a.dataset.note;
+  bookForm.elements['Reason for call'].value = a.dataset.reason;
+  if (a.dataset.type) bookForm.elements['Type of welding'].value = a.dataset.type;
 });
+bookForm.elements['Preferred day'].min = new Date().toLocaleDateString('en-CA'); // no past days
 
-// ---- Estimate form ----
-// shortcut: no backend yet, so this opens the visitor's email app with the details filled in and files can't be attached.
-// Upgrade: point this at a form service (Formspree, Google Apps Script → Gmail/Drive) to deliver uploads too.
-const status = document.getElementById('formStatus');
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const bad = [...form.elements].find(el => el.willValidate && !el.checkValidity());
-  if (bad) { status.textContent = `Please check: ${bad.labels[0].firstChild.textContent.trim()}.`; bad.focus(); return; }
-  const files = form.elements.Attachments.files;
-  const lines = [...new FormData(form)].filter(([k, v]) => k !== 'Attachments' && v).map(([k, v]) => `${k}: ${v}`);
-  if (files.length) lines.push(`Attachments: ${[...files].map(f => f.name).join(', ')} (I'll attach these to this email)`);
-  const subject = `Estimate request: ${form.elements['Type of welding'].value} (${form.elements['Full name'].value})`;
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  status.textContent = files.length
-    ? 'Your email app should open with your request. Please attach your files there before sending.'
-    : 'Your email app should open with your request ready to send.';
-});
+// ---- Forms ----
+// shortcut: no backend yet, so sending opens the visitor's email app with the details filled in.
+// Upgrade: point these at a form service (Formspree, or Google Apps Script → Paul's Gmail/Calendar) to send directly.
+function emailForm(form, subject) {
+  const status = form.querySelector('.form__status');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...form.elements].find(el => el.willValidate && !el.checkValidity());
+    if (bad) { status.textContent = `Please check: ${bad.labels[0].firstChild.textContent.trim()}.`; bad.focus(); return; }
+    const lines = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject(form.elements))}&body=${encodeURIComponent(lines.join('\n'))}`;
+    status.textContent = 'Your email app should open with everything filled in. Just press send.';
+  });
+}
+emailForm(bookForm, f => `Call request: ${f['Reason for call'].value} (${f['Full name'].value})`);
+emailForm(document.getElementById('careersForm'), f => `Subcontractor info: ${f['Full name'].value}`);
 
 // ---- Chat assistant ----
 // TODO(intake form): replace these answers with Paul's own (hours, area, rates, certifications).
 const faq = [
-  { q: 'What services do you offer?', k: /service|offer|do you|weld/i, a: 'Mobile, structural and pipe welding. Not sure which fits your job? Pick "Other / Not sure" on the estimate form and Paul will help.' },
-  { q: 'Do you come to my site?', k: /mobile|site|come|travel|area|where|location/i, a: 'Yes. Mobile welding is available depending on your project location and scheduling. Send your location with an estimate request and Paul will confirm.' },
-  { q: 'How do I get a quote?', k: /quote|estimate|price|cost|how much/i, a: 'Fill out the free estimate form. Include a few photos if you can, which helps Paul quote accurately.', go: '#estimate' },
-  { q: 'Can I rent tools?', k: /rent|tool|equipment/i, a: 'Yes, Paul rents out his own tools. The full list and rates are coming soon; ask about a specific tool through the estimate form.', go: '#rentals' },
-  { q: 'Book a visit', k: /book|schedule|appointment|visit|call|available/i, a: 'You can request a site visit or call in the booking section. All times are Central.', go: '#book' },
+  { q: 'What services do you offer?', k: /service|offer|do you|weld/i, a: 'Mobile, structural and pipe welding. Not sure which fits your job? Book a free estimate call and Paul will help you figure it out.', go: '#services' },
+  { q: 'Do you come to my site?', k: /mobile|site|come|travel|area|where|location/i, a: 'Yes. Mobile welding is available depending on your project location and scheduling. Add your location when you book a call and Paul will confirm.' },
+  { q: 'How do I get a quote?', k: /quote|estimate|price|cost|how much/i, a: 'Book a call and choose "Free estimate". Paul will talk through your project and give you a quote.', go: '#book' },
+  { q: 'Can I rent tools?', k: /rent|tool|equipment/i, a: 'Yes, Paul rents out his own tools. The full list and rates are coming soon; book a call and choose "Tool rental" to ask about a specific tool.', go: '#rentals' },
+  { q: 'Book a call', k: /book|schedule|appointment|visit|call|available/i, a: 'Pick a day and time on the Book a Call page and Paul will call you. All times are Central.', go: '#book' },
+  { q: 'Are you hiring?', k: /hir|job|career|work for|sub|contractor|apply/i, a: 'Paul works with experienced welders and subcontractors. Send your info on the Careers page.', go: '#careers' },
 ];
 const log = document.getElementById('chatLog'), chat = document.getElementById('chat'), chatBtn = document.getElementById('chatBtn');
 function say(text, who = 'bot') { const m = document.createElement('div'); m.className = `msg msg--${who}`; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; }
@@ -439,7 +454,7 @@ function answer(q) {
   say(q, 'me');
   const hit = faq.find(f => f.k.test(q));
   setTimeout(() => {
-    say(hit ? hit.a : `Good question. Paul will answer that personally: email ${EMAIL} or use the estimate form.`);
+    say(hit ? hit.a : `Good question. Paul will answer that personally: email ${EMAIL} or book a call.`);
     if (hit?.go) location.hash = hit.go;
   }, 350);
 }
