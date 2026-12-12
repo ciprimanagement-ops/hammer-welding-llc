@@ -88,6 +88,16 @@ section{padding:clamp(5rem,10vw,8rem) 0}
 /* INTRO */
 .intro h2{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.2;max-width:1000px;margin:0 auto 3rem;color:var(--logo)}
 .intro h2 em{font-style:normal;color:var(--accent)}
+.about__cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);max-width:1100px;margin:0 auto 3.5rem;text-align:left}
+.about__cols h3{font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em;color:var(--logo);margin:0 0 1rem}
+.about__cols p{margin:0 0 1rem;font-size:1.05rem}
+.mission{border-left:3px solid var(--accent);padding-left:clamp(1.25rem,3vw,2.5rem)}
+.mission p{font-family:var(--display);font-weight:300;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.3;color:var(--logo)}
+.facts{list-style:none;padding:0;margin:0 auto 3.5rem;max-width:1100px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+.facts li{padding:1.5rem 1rem;display:flex;flex-direction:column;gap:.3rem}
+.facts li+li{border-left:1px solid var(--divider)}
+.facts b{font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase;color:var(--logo)}
+.facts span{font-size:.82rem;color:var(--muted)}
 
 /* SERVICES */
 .svc{border-top:1px solid var(--divider)}
@@ -167,7 +177,7 @@ input[type=file]{padding:.7rem}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-@media (max-width:900px){.grid3,.split{grid-template-columns:1fr}.foot__top{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.grid3,.split,.about__cols{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts li:nth-child(3){border-left:0}.foot__top{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
   .nav__desktop{display:none}.nav__toggle{display:block}
   .nav__mobile{display:flex;flex-direction:column;gap:1.1rem;max-height:0;overflow:hidden;transition:max-height .4s;font-family:var(--display);font-size:1.8rem;text-transform:uppercase}
@@ -227,8 +237,25 @@ input[type=file]{padding:.7rem}
 
 <section class="intro center" id="about" aria-label="About">
   <div class="wrap reveal">
-    <p class="eyebrow">Independently owned</p>
-    <h2>When you call Hammer Welding, you talk to <em>Paul</em>, the welder doing the work. Every job gets solid, careful welds and straight answers from the first quote to the last pass, in the shop or on your site.</h2>
+    <p class="eyebrow">About Hammer Welding</p>
+    <h2>Clear answers from the <em>first estimate</em> to the final walkthrough.</h2>
+    <div class="about__cols">
+      <div>
+        <h3>Meet Paul</h3>
+        <p>I'm Paul Hammer, owner of Hammer Welding LLC. I started the company in 2020 to bring my hands-on experience as a pipe welder to contractors and property owners across Dallas–Fort Worth.</p>
+        <p>Today we handle mobile welding, repairs, metal building additions and modifications, and aviation repair, from our shop or on your site with our mobile rig. From the first estimate to the final walkthrough, I make sure you know what the work involves, what it costs, and where the job stands.</p>
+      </div>
+      <div class="mission">
+        <h3>Our mission</h3>
+        <p>To be the welder Dallas–Fort Worth contractors, businesses and property owners can count on: quality work, delivered fast and done right, with complete transparency on scope, cost and progress from the first call to the final weld.</p>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>2020</b><span>Founded in Texas</span></li>
+      <li><b>DFW</b><span>Serving Dallas–Fort Worth</span></li>
+      <li><b>Shop + mobile</b><span>Work done in our shop or on your site</span></li>
+      <li><b>OSHA 10</b><span>Safety trained</span></li>
+    </ul>
     <div class="actions">
       <a class="btn btn--red corners" href="#book" data-reason="Free estimate"><span class="c"></span><span class="swap"><span><span>Book a free estimate</span><span aria-hidden="true">Book a free estimate</span></span></span></a>
       <a class="btn corners" href="https://instagram.com/hammerweldingllc" target="_blank" rel="noreferrer"><span class="c"></span><span class="swap"><span><span>@hammerweldingllc</span><span aria-hidden="true">@hammerweldingllc</span></span></span></a>
